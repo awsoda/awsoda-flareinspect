@@ -1,0 +1,93 @@
+{
+  "name": "awsoda-flareinspect",
+  "version": "2.0.0",
+  "description": "FlareInspect - Cloudflare Security Assessment CLI Tool by IONSEC.IO",
+  "main": "src/cli/index.js",
+  "bin": {
+    "flareinspect": "./src/cli/index.js",
+    "flareinspect-mcp": "./mcp/server.mjs"
+  },
+  "scripts": {
+    "start": "node src/cli/index.js",
+    "web": "node web/server.js",
+    "dev": "nodemon web/server.js",
+    "interactive": "node src/cli/interactive.js",
+    "test": "jest",
+    "lint": "eslint src tests web *.js",
+    "docker:build": "docker build -t flareinspect .",
+    "docker:run": "docker run -it --rm flareinspect"
+  },
+  "keywords": [
+    "cloudflare",
+    "security",
+    "assessment",
+    "cli",
+    "ocsf",
+    "ionsec"
+  ],
+  "author": "IONSEC.IO",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ionsec/flareinspect"
+  },
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "cli-table3": "^0.6.3",
+    "cloudflare": "^5.2.0",
+    "commander": "^11.1.0",
+    "dayjs": "^1.11.20",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "figlet": "^1.7.0",
+    "handlebars": "^4.7.8",
+    "helmet": "^8.1.0",
+    "ora": "^5.4.1",
+    "p-limit": "^7.3.0",
+    "progress": "^2.0.3",
+    "swagger-ui-dist": "^5.32.6",
+    "winston": "^3.13.1"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "^0.40.0",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "openai": "^4.77.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.7.0",
+    "jest": "^30.0.5",
+    "nodemon": "^3.1.4"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "type": "commonjs",
+  "nodemonConfig": {
+    "watch": [
+      "web/server.js",
+      "web/public",
+      "src",
+      "templates",
+      "package.json"
+    ],
+    "ignore": [
+      "logs/**",
+      "web/data/assessments/**"
+    ],
+    "ext": "js,mjs,cjs,json"
+  },
+  "overrides": {
+    "flatted": "^3.4.2",
+    "lodash": "^4.18.1",
+    "ajv": "^6.14.0",
+    "picomatch": "^2.3.2",
+    "qs": "^6.14.2",
+    "test-exclude": "^7.0.1",
+    "formdata-node": "^6.0.3",
+    "glob": "^11.0.0",
+    "@modelcontextprotocol/sdk": {
+      "ajv": "^8.17.1"
+    }
+  },
+  "_mcpNote": "MCP SDK is an optionalDependency. Its ajv@8 requirement is satisfied by the nested `@modelcontextprotocol/sdk` override above, while the rest of the project (eslint) keeps ajv@6. No manual install needed."
+}

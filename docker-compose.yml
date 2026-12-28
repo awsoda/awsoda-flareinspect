@@ -1,0 +1,62 @@
+services:
+  flareinspect:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: flareinspect:latest
+    container_name: flareinspect
+    environment:
+      - NODE_ENV=production
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - CLOUDFLARE_DEBUG=${CLOUDFLARE_DEBUG:-false}
+      - CLOUDFLARE_TOKEN=${CLOUDFLARE_TOKEN:-}
+    volumes:
+      # Mount output directory for reports
+      - ./output:/app/output
+      # Mount logs directory
+      - ./logs:/app/logs
+    working_dir: /app
+    # Override command to run assessment
+    # command: ["assess", "--token", "${CLOUDFLARE_TOKEN}", "--output", "/app/output/report.json"]
+
+  flareinspect-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: flareinspect:web
+    container_name: flareinspect-web
+    environment:
+      - NODE_ENV=production
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - HOST=0.0.0.0
+      - PORT=3000
+      - FLAREINSPECT_API_KEY=${FLAREINSPECT_API_KEY:-}
+    entrypoint: ["node", "web/server.js"]
+    volumes:
+      - ./web/data:/app/web/data
+    ports:
+      - "3000:3000"
+    
+  # Interactive mode for development
+  flareinspect-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: flareinspect:dev
+    container_name: flareinspect-dev
+    environment:
+      - NODE_ENV=development
+      - LOG_LEVEL=debug
+      - DEBUG=true
+    volumes:
+      - .:/app
+      - /app/node_modules
+    working_dir: /app
+    command: ["sh"]
+    stdin_open: true
+    tty: true
+
+# Networks
+networks:
+  default:
+    name: flareinspect-network
